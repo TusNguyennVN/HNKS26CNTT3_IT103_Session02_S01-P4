@@ -1,0 +1,10 @@
+| Đoạn mã (dòng) | Quyết định | Lý do | Bằng chứng |
+|---|---|---|---|
+| `<html lang="vi">` (dòng 2) | Giữ | Nội dung tiếng Việt, khai báo đúng ngôn ngữ | Trình kiểm không báo gì về dòng này |
+| `<head>` thiếu `meta viewport` (dòng 5) | Sửa | Thêm `width=device-width, initial-scale=1.0` để tránh thu nhỏ trang trên điện thoại | Chế độ 390 px ban đầu ép khung nhìn 980 px; sau khi sửa, thẻ Elements/Computed đo đúng 390 px |
+| `<h1>...</h1>` và `<h2>...</h2>` (dòng 9, 12, 18, 49) | Giữ | Phân cấp tiêu đề `h1` → `h2` hợp lý, hỗ trợ điều hướng bằng trình đọc màn hình | W3C không báo lỗi; thẻ Elements xác nhận cấu trúc tiêu đề tuần tự |
+| `<img src="images/doi-tinh-nguyen.png" ...>` (dòng 10) | Sửa | Bản gốc thiếu `alt` và `width="400"` vượt khung 390 px; thêm `alt` và `max-width: 100%` | W3C báo `Error: An img element must have an alt attribute`; Computed ở 390 px đo ảnh 400 px > 374 px gây cuộn ngang. Sau sửa, W3C hết lỗi, ảnh còn 358 x 214.8 px |
+| `<b>NS-02</b>` (dòng 11) | Sửa | Đổi thành `<strong>NS-02</strong>` để truyền tải ngữ nghĩa nhấn mạnh cho trình đọc màn hình | Thẻ Elements xác nhận dùng thẻ ngữ nghĩa `<strong>`, đồng bộ với dòng 50 |
+| Ô `<td>` thừa ở hàng 2 `<tbody>` (dòng 36 bản gốc) | Loại bỏ | Hàng 1 đã dùng `rowspan="2"` nên hàng 2 chỉ cần 2 ô; ô thứ 3 dư làm lệch cột | W3C báo `Warning: A table row was 4 columns wide and exceeded the column count established by the first row (3)`. Sau khi xóa, W3C báo `No errors or warnings to show` |
+| `<table>...</table>` (dòng 19–48) | Sửa | Thêm `scope="col"` cho `<th>` và CSS kẻ viền, `width: 100%` để dễ đọc trên di động | Thẻ Elements đủ `scope="col"` trên 3 `<th>`; ở 390 px bảng rộng 358 px, không tràn khung |
+| `<ol>...</ol>` và `<a ... rel="noopener">` (dòng 50–55) | Giữ | Danh sách đăng ký có thứ tự chuẩn xác, liên kết ngoài có `rel="noopener"` an toàn | W3C hợp lệ; kiểm tra ở 390 px chữ tự xuống dòng, dễ bấm |
